@@ -10,6 +10,8 @@ package com.example.vk_education_application.core.model
  * @property description краткое описание.
  * @property category категория ([Category]).
  * @property iconUrl URL иконки.
+ * @property screenshots список URL снимков приложения.
+ * @property rating оценка приложения.
  */
 data class App(
     val id: String,
@@ -17,5 +19,6 @@ data class App(
     val description: String,
     val category: String,
     val iconUrl: String,
+    val screenshots: List<String> = emptyList(),
     val rating: Float? = null,
 )

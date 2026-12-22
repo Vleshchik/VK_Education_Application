@@ -38,6 +38,10 @@ class AppDetailsViewModel @Inject constructor(
 
     private var installJob: Job? = null
 
+    /** Индекс текущего просматриваемого снимка. -1 означает, что просмотр закрыт. */
+    private val _selectedScreenshotIndex = MutableStateFlow<Int>(-1)
+    val selectedScreenshotIndex: StateFlow<Int> = _selectedScreenshotIndex.asStateFlow()
+
     init {
         load()
     }
@@ -62,6 +66,16 @@ class AppDetailsViewModel @Inject constructor(
                 )
             }
         }
+    }
+
+    /** Устанавливает индекс просматриваемого снимка. */
+    fun onScreenshotClick(index: Int) {
+        _selectedScreenshotIndex.value = index
+    }
+
+    /** Закрывает просмотр снимков. */
+    fun onDismissScreenshot() {
+        _selectedScreenshotIndex.value = -1
     }
 
     fun onInstallClick() {
